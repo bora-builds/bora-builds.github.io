@@ -4,79 +4,168 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bora-builds</title>
+<meta name="description" content="Things I've built: security tools, servers and local AI.">
 <style>
-  :root { --bg: #fbfbfa; --card: #fff; --text: #16181d; --dim: #5f6672; --line: #e4e4e1; --accent: #2f5d50; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #111315; --card: #181b1e; --text: #e8e8e6; --dim: #9aa0a8; --line: #2a2e33; --accent: #8fc7b3; }
-  }
+  :root { --bg: #131416; --card: #1b1d20; --term: #0e0f11; --text: #e9e7e2; --dim: #96958f; --line: #2b2d31; --accent: #a9cbe0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, system-ui, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; font-size: 16px; }
-  main { max-width: 760px; margin: 0 auto; padding: 72px 24px 80px; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, system-ui, "Segoe UI", sans-serif; line-height: 1.65; font-size: 15.5px; }
   a { color: inherit; text-decoration: none; }
-  h1 { font-size: 34px; letter-spacing: -.02em; line-height: 1.2; }
-  .intro { color: var(--dim); font-size: 18px; max-width: 520px; margin-top: 10px; }
-  .gh { display: inline-block; margin-top: 18px; font-size: 14px; border: 1px solid var(--line); background: var(--card); padding: 7px 14px; border-radius: 6px; }
-  .gh:hover { border-color: var(--accent); color: var(--accent); }
-  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--dim); margin: 56px 0 16px; }
-  .featured { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  @media (max-width: 600px) { .featured { grid-template-columns: 1fr; } }
-  .card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; transition: border-color .15s; }
-  .card:hover { border-color: var(--accent); }
-  .card h3 { font-size: 18px; color: var(--accent); }
-  .card p { color: var(--dim); font-size: 14.5px; margin-top: 8px; }
-  .stack { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--dim); }
-  .card p.stack { margin-top: auto; padding-top: 18px; font-size: 12px; }
-  .item { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding: 20px 0; border-top: 1px solid var(--line); }
-  .item h3 { font-size: 16px; }
-  .item p { grid-column: 1 / -1; color: var(--dim); font-size: 14.5px; }
-  @media (max-width: 600px) { .item { grid-template-columns: 1fr; } }
-  footer { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--dim); font-size: 14px; }
+  .page { max-width: 1080px; margin: 0 auto; padding: 0 28px; display: grid; grid-template-columns: 330px 1fr; gap: 64px; }
+
+  aside { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: 64px 0 40px; }
+  aside svg { width: 46px; height: 46px; margin-bottom: 22px; }
+  h1 { font-size: 36px; line-height: 1.15; letter-spacing: -.02em; }
+  .intro { color: var(--dim); margin-top: 16px; }
+  .intro b { color: var(--text); font-weight: 500; }
+  nav { margin-top: 44px; display: flex; flex-direction: column; gap: 12px; }
+  nav a { display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  nav a::before { content: ''; width: 28px; height: 1px; background: currentColor; transition: width .2s; }
+  nav a:hover, nav a.on { color: var(--text); }
+  nav a:hover::before, nav a.on::before { width: 56px; }
+  .links { margin-top: auto; font-size: 14px; color: var(--dim); }
+  .links a:hover { color: var(--accent); }
+
+  main { padding: 64px 0 80px; }
+  section { margin-bottom: 76px; scroll-margin-top: 40px; }
+  h2 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 20px; font-weight: 600; }
+
+  .project { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 18px; transition: transform .2s, border-color .2s; }
+  .project:hover { transform: translateY(-2px); border-color: #4a525a; }
+  pre { background: var(--term); border-bottom: 1px solid var(--line); padding: 18px 22px; font: 12.5px/1.7 ui-monospace, Menlo, monospace; color: #b9b8b2; overflow-x: auto; }
+  pre span { color: var(--accent); }
+  pre i { color: #6d6d68; font-style: normal; }
+  .body { padding: 20px 22px 22px; }
+  .tech { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+  h3 { font-size: 19px; margin: 6px 0 6px; font-weight: 600; }
+  .body p { color: var(--dim); }
+  .go { display: inline-block; margin-top: 12px; font-size: 14px; color: var(--accent); }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .pair .project { margin: 0; }
+
+  .prose p { margin-bottom: 14px; color: var(--dim); max-width: 560px; }
+  .prose b { color: var(--text); font-weight: 500; }
+
+  .rows div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); }
+  .rows dt { color: var(--dim); }
+
+  footer { font-size: 13px; color: #6f6f6a; border-top: 1px solid var(--line); padding-top: 18px; }
+
+  @media (max-width: 860px) {
+    .page { grid-template-columns: 1fr; gap: 0; }
+    aside { position: static; height: auto; padding-bottom: 0; }
+    nav { display: none; }
+    .links { margin-top: 22px; }
+    .pair { grid-template-columns: 1fr; }
+    .rows div { grid-template-columns: 1fr; gap: 2px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>bora-builds</h1>
-    <p class="intro">I study IT and spend most of my spare time on security, servers and local AI.</p>
-    <a class="gh" href="https://github.com/bora-builds">GitHub &rarr;</a>
-  </header>
+<div class="page">
+  <aside>
+    <svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="10" fill="#1b1d20"/><path d="M7 33 L18 15 L24 24 L29 18 L39 33 Z" fill="none" stroke="#a9cbe0" stroke-width="2" stroke-linejoin="round"/><circle cx="33" cy="11" r="2" fill="#a9cbe0"/></svg>
+    <h1>Hey, I'm Bora.</h1>
+    <p class="intro">I build things to see how they work. Lately that's <b>security tools</b>, a <b>home server</b> and running <b>AI on my own machine</b>.</p>
+    <nav>
+      <a href="#work">Projects</a>
+      <a href="#about">About</a>
+      <a href="#tools">What I use</a>
+    </nav>
+    <p class="links"><a href="https://github.com/bora-builds">GitHub &#8599;</a></p>
+  </aside>
 
-  <h2>Featured</h2>
-  <div class="featured">
-    <a class="card" href="https://github.com/bora-builds/laocoon">
-      <h3>laocoon &#8599;</h3>
-      <p>A trap for password stealers on Linux. Open one of its fake password files and your program gets frozen until you prove it was you. Early version.</p>
-      <p class="stack">Rust · fanotify · cgroups</p>
-    </a>
-    <a class="card" href="https://github.com/bora-builds/codex-bridge">
-      <h3>codex-bridge &#8599;</h3>
-      <p>Lets Claude ask OpenAI's Codex for help without leaving the chat. Nothing sensitive gets sent unless you say yes.</p>
-      <p class="stack">TypeScript · Claude Code · Codex CLI</p>
-    </a>
-  </div>
+  <main>
+    <section id="work">
+      <h2>Projects</h2>
 
-  <h2>Also working on</h2>
-  <div class="item">
-    <h3>Home server and NAS</h3><span class="stack">Ubuntu · RAID</span>
-    <p>Turning an old Dell OptiPlex into a home server, next to a NAS with two 8TB drives. The OS is on; remote access, ad blocking and file and media services are next.</p>
-  </div>
-  <div class="item">
-    <h3>Minecraft server</h3><span class="stack">Docker · Linux</span>
-    <p>A self-hosted server that friends can join through a tunnel, with no ports opened on the router.</p>
-  </div>
-  <div class="item">
-    <h3>Team dashboard</h3><span class="stack">Cloudflare Pages · MCP</span>
-    <p>Logins, tasks and file sharing for two people, plus an MCP server so an AI assistant can manage tasks.</p>
-  </div>
-  <div class="item">
-    <h3>Local AI</h3><span class="stack">LLMs · image generation</span>
-    <p>Running language and image models on my own machine.</p>
-  </div>
+      <a class="project" href="https://github.com/bora-builds/laocoon">
+<pre><span>Something touched your bait!</span>
+  file:       /home/me/passwords.txt
+  program:    cat /home/me/passwords.txt
+  <i>It's frozen. Was this you?</i>
 
-  <footer>
-    <p>Currently studying Cisco networking.</p>
-    <p>I use AI to help write code. The ideas, design and testing are mine.</p>
-  </footer>
-</main>
+    7 seconds left. Type your password:</pre>
+        <div class="body">
+          <div class="tech">Rust · Linux security</div>
+          <h3>laocoon</h3>
+          <p>I leave fake password files lying around. If something opens one, it gets frozen on the spot until I prove it was me. Named after the one guy in Troy who didn't trust the horse.</p>
+          <span class="go">See the code &#8599;</span>
+        </div>
+      </a>
+
+      <a class="project" href="https://github.com/bora-builds/codex-bridge">
+<pre><i>&gt;</i> <span>/codex</span> review my retry logic for race conditions
+
+  Claude tidies up the question
+  shows it to you
+  <i>sends it to Codex, brings back the answer</i></pre>
+        <div class="body">
+          <div class="tech">TypeScript · Claude Code plugin</div>
+          <h3>codex-bridge</h3>
+          <p>I wanted a second opinion from Codex without switching windows, so I connected the two. Nothing sensitive gets sent unless you say yes.</p>
+          <span class="go">See the code &#8599;</span>
+        </div>
+      </a>
+
+      <div class="pair">
+        <a class="project" href="https://github.com/bora-builds/home-server">
+<pre><span>[x]</span> install Ubuntu Server
+[ ] SSH
+[ ] Tailscale
+[ ] Pi-hole</pre>
+          <div class="body">
+            <div class="tech">Ubuntu · NAS</div>
+            <h3>Home server</h3>
+            <p>An old Dell getting a second life, next to a NAS with two 8TB drives. Still early days.</p>
+            <span class="go">Follow along &#8599;</span>
+          </div>
+        </a>
+
+        <a class="project" href="https://github.com/bora-builds/minecraft-server">
+<pre><i>$</i> <span>sudo docker start mc playit</span>
+mc
+playit
+<i># friends can join now</i></pre>
+          <div class="body">
+            <div class="tech">Docker · playit.gg</div>
+            <h3>Minecraft server</h3>
+            <p>So friends on Java and Bedrock can play together, without me opening ports on the router.</p>
+            <span class="go">Set one up &#8599;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="about" class="prose">
+      <h2>About</h2>
+      <p>Two years ago I was barely into IT. Then it clicked, and now <b>I'm studying it</b> and spending most of my free time on it too.</p>
+      <p>I learn best by <b>making something, breaking it and working out why</b>. I also made a dashboard for a two-person game team, with logins, tasks and file sharing, and once got <b>100,000 views</b> on a YouTube Short.</p>
+      <p>When I'm not on a computer it's usually chess, cars, calisthenics or a jet ski.</p>
+    </section>
+
+    <section id="tools">
+      <h2>What I use</h2>
+      <dl class="rows">
+        <div><dt>Systems</dt><dd>Linux, Ubuntu Server, Docker</dd></div>
+        <div><dt>Web</dt><dd>Cloudflare Pages</dd></div>
+        <div><dt>AI</dt><dd>Claude Code, MCP, local language and image models</dd></div>
+        <div><dt>Hardware</dt><dd>Built my own PC, always upgrading something</dd></div>
+        <div><dt>Learning now</dt><dd>Cisco networking</dd></div>
+      </dl>
+    </section>
+
+    <footer>I use AI to help write code. The ideas, design and testing are mine.</footer>
+  </main>
+</div>
+<script>
+  const links = [...document.querySelectorAll('nav a')];
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('section').forEach(s => spy.observe(s));
+  links[0].classList.add('on');
+</script>
 </body>
 </html>
