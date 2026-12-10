@@ -5,48 +5,77 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bora-builds</title>
 <style>
-  body { font-family: -apple-system, system-ui, "Segoe UI", sans-serif; background: #fff; color: #1f2328; max-width: 640px; margin: 0 auto; padding: 56px 22px; line-height: 1.6; font-size: 16px; }
-  h1 { font-size: 22px; margin: 0 0 6px; }
-  h2 { font-size: 14px; color: #6e7781; font-weight: 600; margin: 40px 0 0; padding-bottom: 6px; border-bottom: 1px solid #d8dee4; }
-  h3 { font-size: 16px; margin: 20px 0 2px; }
-  p { margin: 0; }
-  .stack { color: #6e7781; font-size: 13.5px; margin-top: 2px; }
+  :root { --bg: #fbfbfa; --card: #fff; --text: #16181d; --dim: #5f6672; --line: #e4e4e1; --accent: #2f5d50; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111315; --card: #181b1e; --text: #e8e8e6; --dim: #9aa0a8; --line: #2a2e33; --accent: #8fc7b3; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, system-ui, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; font-size: 16px; }
+  main { max-width: 760px; margin: 0 auto; padding: 72px 24px 80px; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 34px; letter-spacing: -.02em; line-height: 1.2; }
+  .intro { color: var(--dim); font-size: 18px; max-width: 520px; margin-top: 10px; }
+  .gh { display: inline-block; margin-top: 18px; font-size: 14px; border: 1px solid var(--line); background: var(--card); padding: 7px 14px; border-radius: 6px; }
+  .gh:hover { border-color: var(--accent); color: var(--accent); }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--dim); margin: 56px 0 16px; }
+  .featured { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .featured { grid-template-columns: 1fr; } }
+  .card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; transition: border-color .15s; }
+  .card:hover { border-color: var(--accent); }
+  .card h3 { font-size: 18px; color: var(--accent); }
+  .card p { color: var(--dim); font-size: 14.5px; margin-top: 8px; }
+  .stack { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--dim); }
+  .card .stack { margin-top: auto; padding-top: 18px; }
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .item h3 { font-size: 16px; }
+  .item p { grid-column: 1 / -1; color: var(--dim); font-size: 14.5px; }
+  @media (max-width: 600px) { .item { grid-template-columns: 1fr; } }
+  footer { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--dim); font-size: 14px; }
 </style>
 </head>
 <body>
-  <h1>bora-builds</h1>
-  <p>I study IT and spend most of my spare time on servers, networking and local AI.</p>
+<main>
+  <header>
+    <h1>bora-builds</h1>
+    <p class="intro">I study IT and spend most of my spare time on security, servers and local AI.</p>
+    <a class="gh" href="https://github.com/bora-builds">GitHub &rarr;</a>
+  </header>
 
-  <h2>Projects</h2>
+  <h2>Featured</h2>
+  <div class="featured">
+    <a class="card" href="https://github.com/bora-builds/laocoon">
+      <h3>laocoon &#8599;</h3>
+      <p>A trap for password stealers on Linux. Open one of its fake password files and your program gets frozen until you prove it was you. Early version.</p>
+      <p>Built with AI assistance.</p>
+      <p class="stack">Rust · fanotify · cgroups</p>
+    </a>
+    <a class="card" href="https://github.com/bora-builds/codex-bridge">
+      <h3>codex-bridge &#8599;</h3>
+      <p>Lets Claude ask OpenAI's Codex for help without leaving the chat. Nothing sensitive gets sent unless you say yes.</p>
+      <p>Built with AI assistance. I designed the behaviour and tested it.</p>
+      <p class="stack">TypeScript · Claude Code · Codex CLI</p>
+    </a>
+  </div>
 
-  <h3><a href="https://github.com/bora-builds/laocoon">laocoon</a></h3>
-  <p>A trap for password stealers on Linux. It leaves fake password and key files around, freezes any program that opens one, and raises the alarm unless the owner confirms it was them within 10 seconds. Early version.</p>
-  <p>Built with AI assistance.</p>
-  <p class="stack">Rust, Linux, fanotify, cgroups</p>
+  <h2>Also working on</h2>
+  <div class="item">
+    <h3>Home server and NAS</h3><span class="stack">Ubuntu · RAID</span>
+    <p>Turning an old Dell OptiPlex into a home server, next to a NAS with two 8TB drives. The OS is on; remote access, ad blocking and file and media services are next.</p>
+  </div>
+  <div class="item">
+    <h3>Minecraft server</h3><span class="stack">Docker · Linux</span>
+    <p>A self-hosted server that friends can join through a tunnel, with no ports opened on the router.</p>
+  </div>
+  <div class="item">
+    <h3>Team dashboard</h3><span class="stack">Cloudflare Pages · MCP</span>
+    <p>Logins, tasks and file sharing for two people, plus an MCP server so an AI assistant can manage tasks. I designed, tested and deployed it; AI wrote the code.</p>
+  </div>
+  <div class="item">
+    <h3>Local AI</h3><span class="stack">LLMs · image generation</span>
+    <p>Running language and image models on my own machine.</p>
+  </div>
 
-  <h3><a href="https://github.com/bora-builds/codex-bridge">codex-bridge</a></h3>
-  <p>A Claude Code plugin that lets Claude work with OpenAI's Codex CLI. It asks for permission before sending anything that looks sensitive, and runs Codex in a read-only sandbox.</p>
-  <p>Built with AI assistance. I designed the behaviour and tested it.</p>
-  <p class="stack">TypeScript, Claude Code, Codex CLI</p>
-
-  <h3>Home server and NAS</h3>
-  <p>Turning a Dell OptiPlex 7010 (upgraded CPU, 16GB RAM) into a home server running Ubuntu Server, alongside a NAS with two 8TB drives in RAID.</p>
-  <p>The OS is installed. Next: SSH, a fixed IP, remote access through Tailscale, then Pi-hole, file, photo and media services.</p>
-  <p class="stack">Ubuntu Server, networking, RAID</p>
-
-  <h3>Containerised game server</h3>
-  <p>Hosted a Minecraft server on my own hardware, running in Docker on Linux.</p>
-  <p class="stack">Linux, Docker</p>
-
-  <h3>Team task and file dashboard</h3>
-  <p>A web app for two users with separate logins, task tracking and file sharing, plus an MCP server so an AI assistant can manage tasks. I designed, tested and deployed it; the code was written with AI tools.</p>
-  <p class="stack">Cloudflare Pages, MCP</p>
-
-  <h3>Local AI models</h3>
-  <p>Running language and image generation models on my own machine.</p>
-  <p class="stack">Local inference, image generation</p>
-
-  <h2>Currently learning</h2>
-  <p style="margin-top:14px">Cisco networking, after completing Cisco's Introduction to Cybersecurity.</p>
+  <footer>Currently studying Cisco networking.</footer>
+</main>
 </body>
 </html>
